@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitin &amp; Akanksha — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-blush: #f7ecee;
+    --bg-card: #fffdfd;
+    --maroon: #7d152b;
+    --maroon-dark: #5b0d1e;
+    --rose-muted: #c99ca6;
+    --rose-soft: #ead4d9;
+    --ink: #3b2329;
+    --ink-muted: #765860;
+    --gold: #b58d5c;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-blush);
+    background-image:
+      linear-gradient(135deg, rgba(125, 21, 43, 0.03) 25%, transparent 25%),
+      linear-gradient(225deg, rgba(125, 21, 43, 0.03) 25%, transparent 25%),
+      linear-gradient(45deg, rgba(125, 21, 43, 0.03) 25%, transparent 25%),
+      linear-gradient(315deg, rgba(125, 21, 43, 0.03) 25%, var(--bg-blush) 25%);
+    background-position: 24px 0, 24px 0, 0 0, 0 0;
+    background-size: 48px 48px;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* Cover Overlay */
+  #cover-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--bg-blush);
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        rgba(125, 21, 43, 0.025),
+        rgba(125, 21, 43, 0.025) 10px,
+        transparent 10px,
+        transparent 22px
+      );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+    text-align: center;
+    transition: opacity 0.75s ease, transform 0.75s ease, visibility 0.75s ease;
+  }
+
+  #cover-screen::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: rgba(125, 21, 43, 0.14);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  #cover-screen.opened {
+    opacity: 0;
+    transform: translateY(-24px);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .cover-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .monogram-ring {
+    width: 176px;
+    height: 176px;
+    border-radius: 50%;
+    border: 1px solid var(--rose-muted);
+    background: rgba(255, 253, 253, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0 auto 24px;
+    box-shadow: 0 10px 30px rgba(125, 21, 43, 0.07);
+    z-index: 1;
+  }
+
+  .monogram-ring::inner,
+  .monogram-inner {
+    width: 158px;
+    height: 158px;
+    border-radius: 50%;
+    border: 1px dashed rgba(125, 21, 43, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .mono-letter {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.4rem;
+    color: var(--maroon);
+    line-height: 1;
+  }
+
+  .mono-amp {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.9rem;
+    color: var(--rose-muted);
+    margin: 0 2px;
+    transform: translateY(4px);
+  }
+
+  .cover-couple {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.8rem, 7vw, 4.1rem);
+    color: var(--maroon);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.34em;
+    color: var(--ink);
+    margin-bottom: 34px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .open-btn {
+    position: relative;
+    z-index: 1;
+    background: var(--maroon);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 15px 34px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(125, 21, 43, 0.16), 0 12px 24px rgba(125, 21, 43, 0.22);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .open-btn:hover {
+    background: var(--maroon-dark);
+    transform: translateY(-2px);
+  }
+
+  .cover-sound-note {
+    position: relative;
+    z-index: 1;
+    margin-top: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.02rem;
+    color: var(--ink-muted);
+  }
+
+  /* Floating Audio Pill */
+  .audio-bar {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 253, 253, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--rose-soft);
+    border-radius: 999px;
+    padding: 7px 14px;
+    box-shadow: 0 6px 20px rgba(125, 21, 43, 0.1);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--maroon);
+  }
+
+  .audio-btn {
+    background: var(--maroon);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .audio-btn:hover {
+    background: var(--maroon-dark);
+  }
+
+  .audio-track-label {
+    max-width: 190px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--ink);
+  }
+
+  /* Main Container */
+  .page-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+
+  .card-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--rose-soft);
+    border-radius: 20px;
+    padding: 44px 28px;
+    margin-bottom: 28px;
+    text-align: center;
+    box-shadow: 0 12px 36px rgba(125, 21, 43, 0.05);
+  }
+
+  .eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  h1.script-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.6rem, 6.5vw, 3.8rem);
+    color: var(--maroon);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 6px 0;
+  }
+
+  h2.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    color: var(--maroon);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .parents-line {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  .parents-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .amp-divider {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: var(--rose-muted);
+    margin: 8px 0;
+  }
+
+  .scroll-link {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 10px 24px;
+    border: 1px solid var(--maroon);
+    border-radius: 999px;
+    color: var(--maroon);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+  }
+
+  .scroll-link:hover {
+    background: var(--maroon);
+    color: #fff;
+  }
+
+  .blessing-quote {
+    font-style: italic;
+    font-size: 1.28rem;
+    color: var(--ink);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* Scratch Card */
+  .scratch-stage {
+    position: relative;
+    max-width: 420px;
+    height: 230px;
+    margin: 22px auto 12px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--rose-muted);
+    box-shadow: 0 10px 24px rgba(125, 21, 43, 0.08);
+  }
+
+  .scratch-under {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #fff8f9 0%, #f8e6ea 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .scratch-under .heart-icon {
+    color: var(--maroon);
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+  }
+
+  .scratch-under .invite-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: var(--maroon);
+    line-height: 1.1;
+  }
+
+  .scratch-under .invite-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+
+  .scratch-under .invite-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  .save-date-btn {
+    margin-top: 12px;
+    background: var(--maroon);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  canvas#scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    touch-action: none;
+    transition: opacity 0.45s ease;
+  }
+
+  canvas#scratch-canvas.revealed {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .scratch-hint {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* Countdown */
+  .countdown-grid {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin-top: 18px;
+  }
+
+  .count-box {
+    display: table-cell;
+    padding: 12px 4px;
+  }
+
+  .count-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    font-weight: 600;
+    color: var(--maroon);
+    line-height: 1.1;
+  }
+
+  .count-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  /* Hold to Reveal Ceremonies */
+  .hold-cards {
+    margin-top: 20px;
+  }
+
+  .hold-card {
+    background: #fcf4f6;
+    border: 1px solid var(--rose-soft);
+    border-radius: 14px;
+    padding: 22px 18px;
+    margin-bottom: 14px;
+  }
+
+  .hold-btn {
+    margin-top: 10px;
+    background: #fff;
+    color: var(--maroon);
+    border: 1px solid var(--maroon);
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+  }
+
+  .hold-btn.unlocked {
+    background: var(--maroon);
+    color: #fff;
+  }
+
+  .hold-detail {
+    display: none;
+    margin-top: 12px;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
+  .hold-detail.visible {
+    display: block;
+  }
+
+  /* Timeline */
+  .timeline-item {
+    border-top: 1px solid var(--rose-soft);
+    padding: 24px 10px;
+  }
+
+  .timeline-item:first-of-type {
+    border-top: none;
+  }
+
+  .timeline-emoji {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+  }
+
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: var(--maroon);
+  }
+
+  .timeline-meta {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 6px 0 8px;
+  }
+
+  .timeline-desc {
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  /* Venue & Map */
+  .venue-address {
+    font-size: 1.18rem;
+    color: var(--ink-muted);
+    margin: 8px 0 18px;
+  }
+
+  .map-btn {
+    display: inline-block;
+    background: var(--maroon);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .map-btn:hover {
+    background: var(--maroon-dark);
+  }
+
+  /* RSVP Form */
+  .rsvp-form {
+    max-width: 480px;
+    margin: 22px auto 0;
+    text-align: left;
+  }
+
+  .field-group {
+    margin-bottom: 16px;
+  }
+
+  .field-group label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  .field-group input,
+  .field-group select,
+  .field-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--rose-muted);
+    border-radius: 10px;
+    background: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.12rem;
+    color: var(--ink);
+  }
+
+  .field-group textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--maroon);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .submit-btn:hover {
+    background: var(--maroon-dark);
+  }
+
+  .rsvp-status {
+    margin-top: 14px;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--maroon);
+    text-align: center;
+  }
+
+  .responses-box {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rose-soft);
+    text-align: left;
+  }
+
+  .response-entry {
+    background: #fcf5f6;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+  }
+
+  .footer-sign {
+    padding-top: 10px;
+  }
+
+  .footer-sign .closing {
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+
+  .footer-sign .couple-end {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.6rem;
+    color: var(--maroon);
+    line-height: 1.2;
+    margin: 4px 0;
+  }
+
+  .footer-sign .loc-end {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 520px) {
+    .card-panel {
+      padding: 34px 18px;
+    }
+    .audio-bar {
+      top: 10px;
+      right: 10px;
+      padding: 6px 10px;
+    }
+    .audio-track-label {
+      max-width: 115px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Cover Screen -->
+  <div id="cover-screen" role="dialog" aria-label="Wedding Invitation Cover">
+    <div class="cover-eyebrow">The Wedding Of</div>
+    <div class="monogram-ring">
+      <div class="monogram-inner">
+        <span class="mono-letter">N</span>
+        <span class="mono-amp">&amp;</span>
+        <span class="mono-letter">A</span>
+      </div>
+    </div>
+    <div class="cover-couple">Nitin &amp; Akanksha</div>
+    <div class="cover-date">27 &middot; 01 &middot; 2027</div>
+    <button type="button" class="open-btn" id="open-invite-btn">Tap to Open Invitation</button>
+    <div class="cover-sound-note">Best experienced with sound on</div>
+  </div>
+
+  <!-- Background Melody Player ("Ullam Paadum" Instrumental Chime) -->
+  <div class="audio-bar" id="audio-bar">
+    <button type="button" class="audio-btn" id="audio-toggle-btn">Play</button>
+    <span class="audio-track-label" id="audio-label">Ullam Paadum &middot; Chime</span>
+  </div>
+
+  <main class="page-wrap" id="invitation-content">
+
+    <!-- Couple & Parents Card -->
+    <section class="card-panel" id="couple">
+      <div class="eyebrow">Shubh Vivah</div>
+      <p class="blessing-quote" style="margin-bottom: 20px;">
+        We are honored to welcome you to the wedding ceremony of
+      </p>
+
+      <h1 class="script-name">Nitin</h1>
+      <div class="parents-line">Son Of</div>
+      <div class="parents-names">Ramanlal Panjabi &amp; Surekha Panjabi</div>
+
+      <div class="amp-divider">&amp;</div>
+
+      <h1 class="script-name">Akanksha</h1>
+      <div class="parents-line">Daughter Of</div>
+      <div class="parents-names">Avinash Manekar &amp; Savita Manekar</div>
+
+      <a href="#blessing" class="scroll-link">Scroll</a>
+    </section>
+
+    <!-- Blessing Card -->
+    <section class="card-panel" id="blessing">
+      <p class="blessing-quote">
+        &ldquo;Like morning light across still waters, two hearts step forward into one shared dawn.
+        As <strong>Nitin &amp; Akanksha</strong> begin their lifelong journey in grace, devotion,
+        and tender companionship, your presence and blessings make the melody complete.&rdquo;
+      </p>
+    </section>
+
+    <!-- Scratch Card -->
+    <section class="card-panel" id="scratch-section">
+      <h2 class="section-title">Scratch to Reveal</h2>
+      <div class="scratch-stage">
+        <div class="scratch-under">
+          <div class="heart-icon">&hearts;</div>
+          <div class="invite-heading">You&rsquo;re Invited!</div>
+          <div class="invite-date">27th Jan 2027</div>
+          <div class="invite-sub">Wednesday &bull; 10:05 AM</div>
+          <div class="invite-sub">Shri Balkrishna Mangalam, Yavatmal</div>
+          <button type="button" class="save-date-btn" id="save-date-btn">Save the Date</button>
+        </div>
+        <canvas id="scratch-canvas" width="420" height="230"></canvas>
+      </div>
+      <div class="scratch-hint" id="scratch-hint">Scratch the card to unlock</div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="card-panel" id="countdown-section">
+      <h2 class="section-title">Counting Down to Forever</h2>
+      <div class="countdown-grid" aria-live="polite">
+        <div class="count-box">
+          <div class="count-num" id="cd-days">00</div>
+          <div class="count-label">Days</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="cd-hours">00</div>
+          <div class="count-label">Hours</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="cd-minutes">00</div>
+          <div class="count-label">Minutes</div>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="cd-seconds">00</div>
+          <div class="count-label">Seconds</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hold to Reveal Ceremonies -->
+    <section class="card-panel" id="ceremonies-reveal">
+      <div class="eyebrow">Wedding Ceremonies</div>
+      <div class="hold-cards">
+        <div class="hold-card">
+          <h3 class="timeline-title" style="font-size: 1.4rem;">Haldi</h3>
+          <button type="button" class="hold-btn" data-target="haldi-detail">&hearts; Hold to Reveal &hearts;</button>
+          <div class="hold-detail" id="haldi-detail">
+            Tuesday, 26th Jan 2027 &bull; Evening Onwards<br>
+            Shri Balkrishna Mangalam, Arni Road, Yavatmal
+          </div>
+        </div>
+        <div class="hold-card">
+          <h3 class="timeline-title" style="font-size: 1.4rem;">Wedding Ceremony</h3>
+          <button type="button" class="hold-btn" data-target="wedding-detail">&hearts; Hold to Reveal &hearts;</button>
+          <div class="hold-detail" id="wedding-detail">
+            Wednesday, 27th Jan 2027 &bull; 10:05 AM<br>
+            Shri Balkrishna Mangalam, Arni Road, Wadgaon Road, Yavatmal
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Timeline -->
+    <section class="card-panel" id="timeline">
+      <h2 class="section-title">Program Timeline</h2>
+
+      <div class="timeline-item">
+        <div class="timeline-emoji">&#127803;</div>
+        <div class="timeline-title">Haldi</div>
+        <div class="timeline-meta">Tue, Jan 26, 2027 &bull; Evening Onwards &bull; Shri Balkrishna Mangalam, Arni Road, Yavatmal</div>
+        <p class="timeline-desc">Join us on Tuesday, 26th Jan 2027 for the auspicious Haldi ceremony.</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-emoji">&#128330;</div>
+        <div class="timeline-title">Wedding Ceremony</div>
+        <div class="timeline-meta">Wed, Jan 27, 2027 &bull; 10:05 AM &bull; Shri Balkrishna Mangalam, Arni Road, Wadgaon Road, Yavatmal</div>
+        <p class="timeline-desc">Your gracious presence is requested on Wednesday, 27th Jan 2027 at 10:05 AM to bless the couple.</p>
+      </div>
+    </section>
+
+    <!-- Venue -->
+    <section class="card-panel" id="venue">
+      <div class="eyebrow">Venue</div>
+      <h2 class="section-title">Shri Balkrishna Mangalam</h2>
+      <p class="venue-address">Arni Road, Behind Hotel Varenya Inn, Wadgaon Road, Yavatmal</p>
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Shri+Balkrishna+Mangalam+Arni+Road+Wadgaon+Road+Yavatmal"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="map-btn"
+      >View on Google Maps</a>
+    </section>
+
+    <!-- RSVP -->
+    <section class="card-panel" id="rsvp">
+      <h2 class="section-title">RSVP</h2>
+      <p class="blessing-quote" style="font-size: 1.15rem;">Kindly let us know if you can join us</p>
+
+      <form class="rsvp-form" id="rsvp-form">
+        <div class="field-group">
+          <label for="rsvp-name">Your Name</label>
+          <input type="text" id="rsvp-name" name="name" placeholder="Your full name" required>
+        </div>
+
+        <div class="field-group">
+          <label for="rsvp-email">Email</label>
+          <input type="email" id="rsvp-email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field-group">
+          <label for="rsvp-attending">Will you be attending?</label>
+          <select id="rsvp-attending" name="attending" required>
+            <option value="">Select...</option>
+            <option value="Yes, gladly attending">Yes, gladly attending</option>
+            <option value="Regretfully decline">Regretfully decline</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="rsvp-guests">Guests</label>
+          <select id="rsvp-guests" name="guests">
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="rsvp-message">Your Message</label>
+          <textarea id="rsvp-message" name="message" placeholder="Write your wishes for the couple..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="rsvp-website">Website</label>
+          <input type="text" id="rsvp-website" name="website" placeholder="Optional">
+        </div>
+
+        <button type="submit" class="submit-btn">Send Response</button>
+        <div class="rsvp-status" id="rsvp-status" aria-live="polite"></div>
+      </form>
+
+      <div class="responses-box" id="responses-box">
+        <div class="eyebrow" style="margin-bottom: 10px;">Guest Responses</div>
+        <div id="responses-list"></div>
+      </div>
+    </section>
+
+    <!-- Closing Footer -->
+    <footer class="card-panel footer-sign">
+      <p class="closing">We can&rsquo;t wait to celebrate with you!</p>
+      <div class="couple-end">Nitin &amp; Akanksha</div>
+      <div class="loc-end">27 &middot; 01 &middot; 2027 &middot; Yavatmal</div>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      // Gentle WebAudio chime inspired by "Ullam Paadum" melodic contour (no external audio file required)
+      const MelodyPlayer = (function () {
+        let ctx = null;
+        let isPlaying = false;
+        let timerId = null;
+        let stepIndex = 0;
+
+        // Frequencies (Hz) in a warm major/pentatonic celebratory phrasing
+        const notes = [
+          { freq: 392.00, dur: 0.45 }, // G4
+          { freq: 440.00, dur: 0.45 }, // A4
+          { freq: 523.25, dur: 0.65 }, // C5
+          { freq: 587.33, dur: 0.45 }, // D5
+          { freq: 659.25, dur: 0.70 }, // E5
+          { freq: 587.33, dur: 0.45 }, // D5
+          { freq: 523.25, dur: 0.65 }, // C5
+          { freq: 440.00, dur: 0.65 }, // A4
+          { freq: 392.00, dur: 0.50 }, // G4
+          { freq: 493.88, dur: 0.45 }, // B4
+          { freq: 587.33, dur: 0.65 }, // D5
+          { freq: 523.25, dur: 0.85 }  // C5
+        ];
+
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              ctx = new AudioCtx();
+            }
+          }
+          if (ctx && ctx.state === 'suspended') {
+            ctx.resume();
+          }
+        }
+
+        function playTone(freq, duration) {
+          if (!ctx || !isPlaying) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.06, now + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        }
+
+        function scheduleNext() {
+          if (!isPlaying) return;
+          const current = notes[stepIndex % notes.length];
+          playTone(current.freq, current.dur);
+          stepIndex += 1;
+          timerId = window.setTimeout(scheduleNext, current.dur * 1000 + 80);
+        }
+
+        function start() {
+          ensureContext();
+          if (!ctx) return;
+          if (isPlaying) return;
+          isPlaying = true;
+          scheduleNext();
+          updateUI();
+        }
+
+        function stop() {
+          isPlaying = false;
+          if (timerId) {
+            clearTimeout(timerId);
+            timerId = null;
+          }
+          updateUI();
+        }
+
+        function toggle() {
+          if (isPlaying) stop();
+          else start();
+        }
+
+        function updateUI() {
+          const btn = document.getElementById('audio-toggle-btn');
+          if (btn) {
+            btn.textContent = isPlaying ? 'Pause' : 'Play';
+          }
+        }
+
+        return { start, stop, toggle };
+      })();
+
+      document.getElementById('audio-toggle-btn').addEventListener('click', function () {
+        MelodyPlayer.toggle();
+      });
+
+      // Cover screen open action
+      const coverScreen = document.getElementById('cover-screen');
+      document.getElementById('open-invite-btn').addEventListener('click', function () {
+        coverScreen.classList.add('opened');
+        MelodyPlayer.start();
+      });
+
+      // Save the Date (.ics download)
+      document.getElementById('save-date-btn').addEventListener('click', function () {
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Nitin and Akanksha Wedding//EN',
+          'BEGIN:VEVENT',
+          'UID:nitin-akanksha-wedding-20270127@wedding',
+          'DTSTAMP:20261206T140000Z',
+          'DTSTART:20270127T100500',
+          'DTEND:20270127T140500',
+          'SUMMARY:Wedding Ceremony — Nitin & Akanksha',
+          'LOCATION:Shri Balkrishna Mangalam, Arni Road, Behind Hotel Varenya Inn, Wadgaon Road, Yavatmal',
+          'DESCRIPTION:Join us to bless Nitin and Akanksha on their wedding day.',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('
+');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Nitin-Akanksha-Wedding-27-01-2027.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      });
+
+      // Scratch Card
+      const canvas = document.getElementById('scratch-canvas');
+      const sCtx = canvas.getContext('2d');
+      const hintEl = document.getElementById('scratch-hint');
+      let isScratching = false;
+      let isRevealed = false;
+
+      function paintScratchFoil() {
+        const grad = sCtx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, '#8d1932');
+        grad.addColorStop(0.5, '#a82844');
+        grad.addColorStop(1, '#731126');
+        sCtx.fillStyle = grad;
+        sCtx.fillRect(0, 0, canvas.width, canvas.height);
+
+        sCtx.strokeStyle = 'rgba(255, 235, 240, 0.35)';
+        sCtx.lineWidth = 1.5;
+        sCtx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+        sCtx.fillStyle = '#fff5f7';
+        sCtx.font = '600 13px Montserrat, sans-serif';
+        sCtx.textAlign = 'center';
+        sCtx.fillText('SCRATCH HERE TO REVEAL', canvas.width / 2, canvas.height / 2 - 4);
+        sCtx.font = 'italic 18px Cormorant Garamond, serif';
+        sCtx.fillText('Nitin & Akanksha · 27 Jan 2027', canvas.width / 2, canvas.height / 2 + 24);
+      }
+
+      paintScratchFoil();
+
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
+      }
+
+      function checkScratchProgress() {
+        if (isRevealed) return;
+        const img = sCtx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparent = 0;
+        const totalPixels = img.length / 4;
+        for (let i = 3; i < img.length; i += 16) {
+          if (img[i] < 128) transparent += 4;
+        }
+        if (transparent / totalPixels > 0.42) {
+          isRevealed = true;
+          canvas.classList.add('revealed');
+          hintEl.textContent = 'Invitation unlocked!';
+        }
+      }
+
+      function scratchAt(e) {
+        if (!isScratching || isRevealed) return;
+        e.preventDefault();
+        const pt = getCanvasPoint(e);
+        sCtx.globalCompositeOperation = 'destination-out';
+        sCtx.beginPath();
+        sCtx.arc(pt.x, pt.y, 26, 0, Math.PI * 2);
+        sCtx.fill();
+        sCtx.globalCompositeOperation = 'source-over';
+        checkScratchProgress();
+      }
+
+      canvas.addEventListener('pointerdown', function (e) {
+        isScratching = true;
+        scratchAt(e);
+      });
+      window.addEventListener('pointermove', scratchAt);
+      window.addEventListener('pointerup', function () {
+        isScratching = false;
+      });
+
+      // Countdown to January 27, 2027 at 10:05 AM IST (+05:30)
+      const weddingTargetMs = Date.parse('2027-01-27T10:05:00+05:30');
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+
+      function updateCountdown() {
+        const diff = Math.max(0, weddingTargetMs - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = String(days).padStart(2, '0');
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMinutes.textContent = String(minutes).padStart(2, '0');
+        elSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Hold to Reveal buttons
+      document.querySelectorAll('.hold-btn').forEach(function (btn) {
+        let holdTimer = null;
+        const targetId = btn.getAttribute('data-target');
+        const detailEl = document.getElementById(targetId);
+
+        function startHold() {
+          if (detailEl.classList.contains('visible')) return;
+          btn.textContent = 'Keep Holding...';
+          holdTimer = window.setTimeout(function () {
+            detailEl.classList.add('visible');
+            btn.classList.add('unlocked');
+            btn.textContent = 'Revealed';
+          }, 650);
+        }
+
+        function cancelHold() {
+          if (holdTimer) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          }
+          if (!detailEl.classList.contains('visible')) {
+            btn.textContent = '♥ Hold to Reveal ♥';
+          }
+        }
+
+        btn.addEventListener('pointerdown', startHold);
+        btn.addEventListener('pointerup', cancelHold);
+        btn.addEventListener('pointerleave', cancelHold);
+        btn.addEventListener('click', function () {
+          // Keyboard / tap fallback toggle if already revealed
+          if (detailEl.classList.contains('visible')) {
+            detailEl.classList.toggle('visible');
+          }
+        });
+      });
+
+      // RSVP local storage handler
+      const STORAGE_KEY = 'nitin_akanksha_rsvp_2027_v1';
+      const rsvpForm = document.getElementById('rsvp-form');
+      const rsvpStatus = document.getElementById('rsvp-status');
+      const responsesList = document.getElementById('responses-list');
+
+      function loadResponses() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveResponses(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function renderResponses() {
+        const list = loadResponses();
+        if (!list.length) {
+          responsesList.innerHTML = '<p style="font-style:italic; color:#765860;">No responses recorded yet.</p>';
+          return;
+        }
+        responsesList.innerHTML = list
+          .map(function (item) {
+            const safeName = item.name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeAtt = item.attending.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeMsg = item.message
+              ? '<div style="margin-top:4px; font-style:italic;">&ldquo;' +
+                item.message.replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+                '&rdquo;</div>'
+              : '';
+            return (
+              '<div class="response-entry">' +
+              '<strong>' + safeName + '</strong> &bull; ' + safeAtt +
+              ' (' + item.guests + ' guest' + (Number(item.guests) > 1 ? 's' : '') + ')' +
+              safeMsg +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      rsvpForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('rsvp-name').value.trim();
+        const email = document.getElementById('rsvp-email').value.trim();
+        const attending = document.getElementById('rsvp-attending').value;
+        const guests = document.getElementById('rsvp-guests').value;
+        const message = document.getElementById('rsvp-message').value.trim();
+        const website = document.getElementById('rsvp-website').value.trim();
+
+        if (!name || !email || !attending) {
+          rsvpStatus.textContent = 'Please complete your name, email, and attendance choice.';
+          return;
+        }
+
+        const current = loadResponses();
+        current.unshift({
+          name: name,
+          email: email,
+          attending: attending,
+          guests: guests,
+          message: message,
+          website: website,
+          submittedAt: new Date().toISOString()
+        });
+        saveResponses(current);
+        renderResponses();
+
+        rsvpStatus.textContent = 'Thank you! Your response has been recorded.';
+        rsvpForm.reset();
+      });
+
+      renderResponses();
+    })();
+  </script>
+</body>
+</html>
